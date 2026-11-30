@@ -30,7 +30,7 @@ process.on('exit',()=>server.kill());
   }
   if(path==='works.html') {
    const names=await page.locator('.works-catalog .row__name').allTextContents();
-   if(JSON.stringify(names)!==JSON.stringify(['EMRA','NŌRA Studio','Alea Linen','OFF HOURS','Veyra',lang==='en'?'Darya T.':lang==='sr'?'Darja T.':'Дарья Т.']))throw Error('Existing order changed: '+JSON.stringify(names));
+   if(JSON.stringify(names)!==JSON.stringify([lang==='ru'?'МС Метролоджи':'MS Metrology','EMRA','NŌRA Studio','Alea Linen','OFF HOURS','Кислики Клёво-Фруктово']))throw Error('Existing order changed: '+JSON.stringify(names));
    const newCount=await page.locator('.digital-project').count();if(newCount!==2)throw Error('New count');
   }
   if(width===390&&lang==='ru'){
